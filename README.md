@@ -3,7 +3,9 @@
 
   # Hermann Racing Team
 
-  **假设你是车手（Driver），而你的比赛工程师（Race Engineer）和背后的车队（Team）是dsh——如此概念的AI学习计划插件（该readme含人量很高，请放心食用😊）**
+  **假设你是车手（Driver），而你的比赛工程师（Race Engineer）和背后的车队（Team）是dsh——一个AI学习计划插件**
+
+  （该readme含人量很高，请放心食用😊）
 
 
   [![License: MIT](https://img.shields.io/badge/License-MIT-a9c47a.svg)](LICENSE)
