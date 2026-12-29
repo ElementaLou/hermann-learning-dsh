@@ -11,7 +11,7 @@
   [![License: MIT](https://img.shields.io/badge/License-MIT-a9c47a.svg)](LICENSE)
   [![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.5%20%7C%7C%200.4.0--rc.1-20231f.svg)](https://github.com/deepseek-ai/DeepSeek-Harness)
 
-  [真实对话](#真实对话) · [实际使用方式](#实际使用方式) · [团队如何协作](#团队如何协作) · [快速开始](#快速开始)
+  [对话示例](#对话示例) · [用来做什么的](#用来做什么的) · [团队如何协作](#团队如何协作) · [快速开始](#快速开始)
 </div>
 
 ---
@@ -51,7 +51,7 @@
 
 简单调整直接完成；重要方向变化才召集相关专家。会议决定、适应期、复核时间和回退方式可以归档，原始学习记录也能在后续检索。
 
-## 插件提供什么（AI GENERATED CONTENT）
+## 插件做了什么（AI GENERATED CONTENT）
 
 插件将 DSH 的对话、文件、命令、子 Agent 和定时任务能力，连接到 Hermann 的学习领域 API。
 
