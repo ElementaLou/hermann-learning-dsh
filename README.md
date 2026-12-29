@@ -3,7 +3,7 @@
 
   # Hermann Learning Team for DSH
 
-  **假设你是车手（Driver），而你的比赛工程师（Race Engineer）和背后的车队（Team）是dsh——一个deepseek harness学习计划插件**
+  **假设你是车手，而与你沟通的比赛工程师和背后的车队是dsh——一个deepseek harness学习计划插件**
 
   （该readme含人量很高，请放心食用😊）
 
