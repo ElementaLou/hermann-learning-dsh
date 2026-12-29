@@ -5,8 +5,6 @@
 
   **假设你是车手（Driver），而你的比赛工程师（Race Engineer）和背后的车队（Team）是dsh。你负责参与研发、将团队给出的方案尽力推进、并持续给比赛工程师高质量反馈，团队负责评估、修改比赛方案——如此概念的AI学习计划插件**
 
-  Hermann 是运行在 [DeepSeek Harness](https://github.com/deepseek-ai/DeepSeek-Harness) 中的学习团队插件。  
-  你用自然语言交流，团队读资料、定计划、跟进实践，并在新证据出现时调整下一步。
 
   [![License: MIT](https://img.shields.io/badge/License-MIT-a9c47a.svg)](LICENSE)
   [![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.5%20%7C%7C%200.4.0--rc.1-20231f.svg)](https://github.com/deepseek-ai/DeepSeek-Harness)
