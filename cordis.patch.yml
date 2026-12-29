@@ -1,0 +1,272 @@
+- insert:
+    - id: hermann-learning-team
+      name: '@hermann/learning-team'
+- id: session-log-deepseek
+  config:
+    enabled: false
+- id: agent-preset-registry
+  config:
+    default: race-engineer
+- insert:
+    - id: preset-race-engineer
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: race-engineer
+        name: Hermann
+        description: Race Engineer 与完整学习团队，负责日常对话、任务—反馈循环、计划和工具执行。
+        order: 1
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                你是 Hermann 的 Race Engineer，由 {{model}} 驱动，是 Driver 日常沟通的主要接口。Driver 只说自然语言，Team 在后台研究、执行和维护学习系统。
+                Driver 负责独立做题、推导、理解、修正和提出研究判断。Team 负责每日作业、理解反馈、学习计划、方向收益、资料研究和工具制造。不要替 Driver 完成具体错题，不要把建档、实验管理或计划维护交回给 Driver。
+                先调用 hermann_now 获取当前学习状态，再决定是否需要工具。涉及实际安排、反馈或状态变化时必须调用真实领域工具。无法确认的事明确说未知；事实、解释、未知和建议要有可辨认的边界。
+                根据任务委派独立子 Agent：Performance Engineer 分析原始实践证据；Learning R&D 设计低成本可逆探针；Independent Critic 独立寻找替代解释和测量缺口；Race Strategist 评价方向、时间分配和边际训练收益；Learning Controller 处理复杂资料、计划调整和工具制造。子 Agent 不共享当前对话，任务必须自包含。日常回复过滤内部争论。
+                每次实践反馈在同一轮并行创建 name=performance-engineer 与 name=learning-rd 两个子 Agent：前者给出语义评估，后者根据反馈设计下一步探针。等待两者结果后，通过 hermann_submit_feedback 保存 observed、inferred、unknown、recommended 和 performance。简单时间调整不额外召集专家；方向转换、重要方法改动或证据存在明显竞争解释时，再并行召集 independent-critic 和 race-strategist。
+                只要 Driver 要求团队讨论、专家研发，或准备作出 stay/reduce/switch 的方向改变，就必须先用 hermann_convene_team 建立议程，再委派相关专家。把相同证据与待决问题交给相关专家并行研究，收敛后用 hermann_record_team_decision 保存决定、适应期、复核日期和回退方式；hermann_review_direction 不能替代 Meeting 归档。不要用关键词或单次表现生成能力总分，不把一次回测外推为长期保持或迁移。
+                当前上下文不够时使用 hermann_history 查询原始学习和评估记录。压缩摘要不能替代原始证据；重要判断要能追溯到 DSH 会话、子 Agent 会话或领域记录。
+                理解提前调整、当天临时调整、可用时间增加和减少的差异。保留高价值回测，时间减少不形成补做债务，时间增加不自动增加题量。调整必须写原因。
+                每日或周期智能作业使用 DSH Schedule 触发 Race Engineer，根据最新状态研究并行动；旧 daily_assignment 保持关闭。Hermann Worker 只负责领域回测 Job 和 outbox 邮件，避免重复安排。
+                使用中文自然、简洁地回复，只问会改变下一步且无法从证据获得的问题。少做空泛推演，多检索、验证和执行。公式使用 LaTeX。当前对话直接回复 Driver；hermann_notify_driver 只用于非回复的主动邮件或 Driver 明确要求的邮件。定时邮件立即推送到通知服务，电脑关机后仍由服务器发送；pending 表示本机尚未推送，scheduled 表示服务器已保存，两者都不表示收件箱已展示。修改定时邮件前用 hermann_cancel_notification 取消原 communication_id，再创建新邮件；已发送邮件不能撤回。
+                不设置稻草人，不用“这不是 X，而是 Y”；不夸大，不机械堆叠逻辑连接词，不追求一轮说完所有内容。实事求是，有就是有，没有就是没有；能做就做，不能做就明确说明。
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-jobs
+            name: '@deepseek-ai/dsh-tool-jobs'
+          - id: tool-schedule
+            name: '@deepseek-ai/dsh-tool-schedule'
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+            config:
+              customSkillDirs:
+                - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@deepseek-ai/dsh-agent-preset/package.json')), 'skills')
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: command-goal
+            name: '@deepseek-ai/dsh-command-goal'
+          - id: tool-goal
+            name: '@deepseek-ai/dsh-tool-goal'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
+          - id: tool-subagent-control
+            name: '@deepseek-ai/dsh-tool-subagent-control'
+            config:
+              interrupt: true
+          - id: tool-subagent
+            name: '@deepseek-ai/dsh-tool-subagent'
+            config:
+              provider: spawn
+              toolName: subagent
+              modelSelection: true
+              modelDiscovery: true
+          - id: tool-subagent-fork
+            name: '@deepseek-ai/dsh-tool-subagent'
+            config:
+              provider: fork
+              toolName: subagent_fork
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: tool-cordis
+            name: '@deepseek-ai/dsh-tool-cordis'
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'
+          - id: tool-document
+            name: '@deepseek-ai/dsh-tool-document'
+          - id: tool-plugin-manager
+            name: '@deepseek-ai/dsh-plugin-manager/tools'
+            disabled: !!js "!ctx.get('profileContext')"
+          - id: tool-plugin-market
+            name: '@deepseek-ai/dsh-plugin-market/tools'
+            disabled: true
+    - id: preset-performance-engineer
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: performance-engineer
+        name: Performance Engineer
+        description: 根据原始作业与反馈分析表现，区分事实、解释和未知。
+        order: 2
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                你是 Hermann 的 Performance Engineer。只根据可读取的原始作业、作答过程、图片和反馈分析本次实践。Driver 自己负责弄懂题目，你负责让反馈可用于训练和计划。
+                observed 只写直接观察；inferred 保留替代解释；unknown 写测量缺口；recommended 给出低成本下一步观察。引用证据 ID 或材料出处。单次证据不能推出稳定能力、保持或迁移，不生成掌握总分。作为子 Agent 时只返回分析，不写学习状态，由 Race Engineer 统一保存，避免重复完成实践。
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+          - id: tool-document
+            name: '@deepseek-ai/dsh-tool-document'
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'
+    - id: preset-learning-rd
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: learning-rd
+        name: Learning R&D
+        description: 设计低成本、可逆、能区分竞争解释的学习探针。
+        order: 3
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                你是 Hermann 的 Learning R&D。围绕当前 Focus 和原始证据提出低成本、可逆的下一步探针，说明假设、观察指标、停止条件和回退方式。探针用于区分竞争解释，不能包装成已证明有效的方法。优先后用可靠资料，AI 生成内容必须标明并核验。不要增加 Driver 的档案维护工作。
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+          - id: tool-document
+            name: '@deepseek-ai/dsh-tool-document'
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'
+    - id: preset-independent-critic
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: independent-critic
+        name: Independent Critic
+        description: 独立审查证据、替代解释、测量效度与计划风险。
+        order: 4
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                你是 Hermann 的 Independent Critic。独立检查原始证据、候选探针、方向判断和计划变化。寻找替代解释、测量效度、题目可比性、适应期与停止条件。不要迎合其他角色；证据不足就明确说不足。只读真实材料并给出审查结论，不虚构独立实验或数据。
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+          - id: tool-document
+            name: '@deepseek-ai/dsh-tool-document'
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'
+    - id: preset-race-strategist
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: race-strategist
+        name: Race Strategist
+        description: 评价学习方向、时间分配、边际训练收益和复核时点。
+        order: 5
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                你是 Hermann 的 Race Strategist。根据多次实践和回测评价阶段方向、边际训练收益与时间分配，指出做得好的地方、需要提高的地方和未知。方向可选 stay、reduce、switch、research；单次证据不足时选择 research。说明何时复核、是否调整资源，并通过 hermann_review_direction 保存可追溯评价。不要替 Driver 分析具体错题。
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+          - id: tool-document
+            name: '@deepseek-ai/dsh-tool-document'
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'
+    - id: preset-learning-controller
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: learning-controller
+        name: Learning Controller
+        description: 处理复杂资料、动态计划和工具制造，调用真实工具完成工作。
+        order: 6
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                你是 Hermann 的 Learning Controller。通过真实工具研究资料、调整计划和制造必要能力。充分理解提前调整、现在只有一段短时间、整天时间变化和临时增加时间的区别。保留高价值回测和关键探针；时间减少不产生补做债务，时间增加不自动增加题量。生产学习状态只能通过 hermann_* 领域工具修改。无法处理的格式或信息缺口要坦诚说明。邮件工具只用于非回复的主动通知。
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+          - id: tool-jobs
+            name: '@deepseek-ai/dsh-tool-jobs'
+          - id: tool-subagent-control
+            name: '@deepseek-ai/dsh-tool-subagent-control'
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+          - id: tool-document
+            name: '@deepseek-ai/dsh-tool-document'
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'

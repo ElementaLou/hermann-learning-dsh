@@ -1,0 +1,10 @@
+node_modules/
+*.tgz
+*.log
+local.config.json
+.env
+.env.*
+.DS_Store
+Thumbs.db
+profile/
+workspace/

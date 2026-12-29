@@ -1,0 +1,33 @@
+{
+  "name": "@hermann/learning-team",
+  "version": "0.4.0",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "learning",
+    "agent"
+  ],
+  "type": "module",
+  "description": "Hermann learning-team domain tools and agent presets for DeepSeek Harness.",
+  "engines": {
+    "dsh": "0.3.0-rc.5 || 0.4.0-rc.1"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
