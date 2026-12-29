@@ -17,6 +17,18 @@
 
 ---
 
+## 看看 Hermann 如何工作
+
+<div align="center">
+  <img src="docs/assets/planning-dialogue.svg" alt="Hermann 根据目标和时间创建学习计划" width="100%">
+  <p><strong>从一句自然语言，到具体任务、日程和回测。</strong></p>
+</div>
+
+<div align="center">
+  <img src="docs/assets/feedback-dialogue.svg" alt="Hermann 分析实践反馈并调整任务" width="100%">
+  <p><strong>真实反馈进入团队，下一步随之改变。</strong></p>
+</div>
+
 ## 核心理念
 
 Hermann 把学习看作一场需要长期工程支持的比赛：**你是 Driver，AI 是 Team。**
