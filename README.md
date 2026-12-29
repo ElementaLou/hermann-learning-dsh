@@ -38,7 +38,7 @@
 
 ## 团队如何协作
 
-（AI GENERATED CONTENT）
+（**AI GENERATED CONTENT**）
 
 日常对话由 **Race Engineer**（dsh里和你对话的） 统一处理。需要时，其他角色（以子智能体的形式实现，subagent）独立研究，再把结果汇集成一个决定。
 
@@ -77,7 +77,7 @@
 
 ## 快速开始
 
-（AI GENERATED CONTENT，作者没有亲手核查其正确性）
+（**AI GENERATED CONTENT，作者没有亲手核查其正确性**）
 
 ### 环境要求
 
