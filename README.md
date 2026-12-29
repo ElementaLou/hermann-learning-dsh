@@ -1,7 +1,7 @@
 <div align="center">
   <img src="icon.svg" alt="Hermann logo" width="80" height="80">
 
-  # Hermann Racing Team
+  # Hermann Racing Team for DeepSeek Harness
 
   **假设你是车手（Driver），而你的比赛工程师（Race Engineer）和背后的车队（Team）是dsh——一个AI学习计划插件**
 
