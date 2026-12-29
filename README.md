@@ -19,15 +19,31 @@
 
 ## 看看 Hermann 如何工作
 
-<div align="center">
-  <img src="docs/assets/planning-dialogue.svg" alt="Hermann 根据目标和时间创建学习计划" width="100%">
-  <p><strong>从一句自然语言，到具体任务、日程和回测。</strong></p>
-</div>
+以下对话基于真实使用片段整理，隐去了个人信息并简化了过程，用于说明交互方式，**并非实际界面截图**。
 
-<div align="center">
-  <img src="docs/assets/feedback-dialogue.svg" alt="Hermann 分析实践反馈并调整任务" width="100%">
-  <p><strong>真实反馈进入团队，下一步随之改变。</strong></p>
-</div>
+**Driver**
+
+> 数字图像处理、编译原理、计算机网络和数据库原理要准备期末；计网是本次重点。周一周三还要推进操作系统实验，能推多少算多少。
+
+**Hermann**
+
+> 我先按截止时间和优先级建立学期目标，登记现有资料，再生成第一批任务。计网优先，操作系统实验安排在周一、周三。后续会根据你的实际完成情况和反馈调整。
+
+**Driver**
+
+> 团队讨论时间安排。
+
+**Hermann**
+
+> 我会让 Race Strategist、Independent Critic、Learning R&D 和 Learning Controller 分别检查时间分配、执行风险、诊断方式和资料结构。讨论结束后，我会给你汇总结论，并保存决定、复核时间和回退方式。
+
+**Driver**
+
+> 今天临时有事，只保留一个十分钟的高价值任务。
+
+**Hermann**
+
+> 好的。我会保留当前最关键的诊断练习，调整其余任务并记录原因。减少的时间不会形成补做债务，已有回测会尽量保留。
 
 ## 核心理念
 
