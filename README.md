@@ -11,7 +11,7 @@
   [![License: MIT](https://img.shields.io/badge/License-MIT-a9c47a.svg)](LICENSE)
   [![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.5%20%7C%7C%200.4.0--rc.1-20231f.svg)](https://github.com/deepseek-ai/DeepSeek-Harness)
 
-  [对话示例](#对话示例) · [用来做什么的](#用来做什么的) · [团队如何协作](#团队如何协作（AI GENERATED CONTENT）) · [快速开始](#快速开始（AI GENERATED CONTENT）)
+  [对话示例](#对话示例) · [用来做什么的](#用来做什么的) · [团队如何协作](#团队如何协作) · [快速开始](#快速开始)
 </div>
 
 ---
@@ -36,7 +36,9 @@
 
 它会为你**安排每日作业**和**制定并修缮短期/长期计划**，你也可以喂它学习资料比如往年题和教材pdf等等，它会存下来的。你负责**参与计划研发**、将团队给出的方案**full push**、并持续给工程师**高质量反馈**；团队负责评估、修改方案。**团队不会主动介入你的具体学习内容**——比如它不会教你泰勒展开怎么写，以及它不会主动关心你是不是今天不开心——同样地，你今天状态不好也不需要向团队给出理由并请假balabala。（默认大家都是i人，做好自己的分内事就好啦😀）
 
-## 团队如何协作（AI GENERATED CONTENT）
+## 团队如何协作
+
+（AI GENERATED CONTENT）
 
 日常对话由 **Race Engineer**（dsh里和你对话的） 统一处理。需要时，其他角色（以子智能体的形式实现，subagent）独立研究，再把结果汇集成一个决定。
 
@@ -51,7 +53,6 @@
 
 简单调整直接完成；重要方向变化才召集相关专家。会议决定、适应期、复核时间和回退方式可以归档，原始学习记录也能在后续检索。
 
-## 插件做了什么（AI GENERATED CONTENT）
 
 插件将 DSH 的对话、文件、命令、子 Agent 和定时任务能力，连接到 Hermann 的学习领域 API。
 
@@ -74,7 +75,9 @@
 
 </details>
 
-## 快速开始（AI GENERATED CONTENT，作者没有亲手核查其正确性，也可以通过ai安装呀😊）
+## 快速开始
+
+（AI GENERATED CONTENT，作者没有亲手核查其正确性）
 
 ### 环境要求
 
