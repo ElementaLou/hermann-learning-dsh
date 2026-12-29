@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690">
+  <rect width="1200" height="690" fill="#ffffff"/>
+  <g font-family="Inter,Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="20" fill="#24262b">
+    <rect x="405" y="28" width="735" height="88" rx="17" fill="#edf2fc"/>
+    <text x="435" y="63">“这几份只有图片，没有可抽取的文字层，我没法细看”</text>
+    <text x="435" y="96">你应该能文字识别吧，试试？</text>
+    <text x="60" y="158" font-size="15" fill="#a0a3aa">已完成</text>
+    <line x1="60" y1="178" x2="1140" y2="178" stroke="#ececef"/>
+    <text x="60" y="222">能，只是系统里没有 tesseract，我改为直接识读图片，已读完三份图片卷。</text>
+    <text x="60" y="278" font-weight="600">核对往年卷后的三点结论</text>
+    <text x="60" y="323">1. 物理层仍然没有计算题；只有更早的一份半开卷考过一道调制解调。</text>
+    <text x="60" y="363">2. 题型很不稳定，但考点集中在概念、机制说明和计算三类。</text>
+    <text x="60" y="403">3. 网络安全连续三年出现：数字签名、对称/非对称密钥与混合加密、</text>
+    <text x="86" y="439">防否认设计。当前教材没有这一章，而最近一份卷子也没考。</text>
+    <text x="60" y="499">这一点与之前“教材没有则不看”的规则冲突。按规则应该放弃，但证据是</text>
+    <text x="60" y="535">三年里出现三次，其中一次还是 15 分大题。要不要破例花 30–40 分钟，</text>
+    <text x="60" y="571">只补数字签名原理和混合加密流程的两段要点？</text>
+    <text x="60" y="646" font-size="15" fill="#a0a3aa">实际对话切片 · 省略逐年题目表、文件名与次要排除项</text>
+  </g>
+</svg>

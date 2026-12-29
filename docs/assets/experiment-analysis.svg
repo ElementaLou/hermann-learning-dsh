@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <rect width="1200" height="700" fill="#ffffff"/>
+  <g font-family="Inter,Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="20" fill="#24262b">
+    <rect x="390" y="28" width="750" height="88" rx="17" fill="#edf2fc"/>
+    <text x="420" y="63">实验可能并入卷面，但一定不会是单独考核。</text>
+    <text x="420" y="96">因而你翻翻往年题有没有实验。</text>
+    <text x="60" y="158" font-size="15" fill="#a0a3aa">已完成</text>
+    <line x1="60" y1="178" x2="1140" y2="178" stroke="#ececef"/>
+    <text x="60" y="222">已翻完 5 份往年卷，图片卷也识读过。关于实验的结论：</text>
+    <text x="60" y="278" font-weight="600">实验确实进过卷，形态是“场景 + 协议链”的综合题，不是命令行。</text>
+    <text x="60" y="328">没有一道题考 VRP 命令、VLAN 配置命令或 display 命令，也没有出现</text>
+    <text x="60" y="364">故障排错类题。所以实验并入卷面后的考法基本可锁定为：</text>
+    <text x="60" y="421">1. 访问网站全过程：从输入 URL 到拿到网页，说清 DNS 查询、UDP/IP、</text>
+    <text x="86" y="457">ARP、以太帧、TCP 三次握手、HTTP 请求/响应，每步解决什么问题；</text>
+    <text x="60" y="507">2. 设备与协议概念题：交换机自学习、VLAN、静态路由与最长前缀等，</text>
+    <text x="86" y="543">按概念题准备即可。</text>
+    <text x="60" y="600">因此，实验不需要单独占大块时间，也不用背命令。保留 40 分钟，</text>
+    <text x="60" y="636">重点放在协议链上。</text>
+    <text x="60" y="676" font-size="15" fill="#a0a3aa">实际对话切片 · 省略逐年题目表与内部文件链接</text>
+  </g>
+</svg>
