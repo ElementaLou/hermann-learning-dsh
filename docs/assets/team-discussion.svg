@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="510" viewBox="0 0 1200 510">
+  <rect width="1200" height="510" fill="#ffffff"/>
+  <g font-family="Inter,Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif" font-size="20" fill="#24262b">
+    <rect x="720" y="34" width="420" height="62" rx="17" fill="#edf2fc"/>
+    <text x="750" y="74">团队讨论时间安排</text>
+    <text x="60" y="143" font-size="15" fill="#a0a3aa">已完成</text>
+    <line x1="60" y1="164" x2="1140" y2="164" stroke="#ececef"/>
+    <text x="60" y="211">收到，这次要按团队讨论来做：先建立会议议程，把时间约束和优先级交给专家并行研究，</text>
+    <text x="60" y="247">再收敛决定并归档。</text>
+    <text x="60" y="307">四位专家并行处理：Race Strategist 评估时间块与边际收益，Independent Critic 审查</text>
+    <text x="60" y="343">可行性和风险，Learning R&amp;D 设计低成本的诊断与检查点，Learning Controller 产出</text>
+    <text x="60" y="379">材料地图与计划草案。结果汇齐后，我会把决定、适应期、复核日期和回退方案写入</text>
+    <text x="60" y="415">会议记录，再给你可执行的时间表。</text>
+    <text x="60" y="474" font-size="15" fill="#a0a3aa">实际对话切片 · 省略工具过程与会议记录 ID</text>
+  </g>
+</svg>
