@@ -11,7 +11,7 @@
   [![License: MIT](https://img.shields.io/badge/License-MIT-a9c47a.svg)](LICENSE)
   [![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.5%20%7C%7C%200.4.0--rc.1-20231f.svg)](https://github.com/deepseek-ai/DeepSeek-Harness)
 
-  [对话示例](#对话示例) · [用来做什么的](#用来做什么的) · [团队如何协作](#团队如何协作) · [快速开始](#快速开始)
+  [对话示例](#对话示例) · [用来做什么的](#用来做什么的) · [团队如何协作](#团队如何协作（AI GENERATED CONTENT）) · [快速开始](#快速开始（AI GENERATED CONTENT）)
 </div>
 
 ---
